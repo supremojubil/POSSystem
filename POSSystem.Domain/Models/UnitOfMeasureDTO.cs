@@ -1,0 +1,20 @@
+﻿using BaseProject.Entity;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace POSSystem.Domain.Models {
+    public class UnitOfMeasureDTO : BaseEntity {
+        [Required]
+        public string UnitOfMeasure { get; set; }
+        public override OperationResult Validate() {
+            if (Error != null) {
+                return OperationResult.UnsuccessfuleResult(Error);
+            }
+            return OperationResult.SuccessResult;
+        }
+    }
+}
