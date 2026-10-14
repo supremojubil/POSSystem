@@ -23,6 +23,7 @@
         /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent() {
+            components = new System.ComponentModel.Container();
             pnlLogin = new Panel();
             lnkConnectionSettings = new LinkLabel();
             btnCancel = new Button();
@@ -34,7 +35,9 @@
             lblUsername = new Label();
             lblSubtitle = new Label();
             lblLogo = new Label();
+            logInDTOBindingSource = new BindingSource(components);
             pnlLogin.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)logInDTOBindingSource).BeginInit();
             SuspendLayout();
             // 
             // pnlLogin
@@ -111,6 +114,7 @@
             // txtPassword
             // 
             txtPassword.BorderStyle = BorderStyle.FixedSingle;
+            txtPassword.DataBindings.Add(new Binding("Text", logInDTOBindingSource, "Password", true));
             txtPassword.Font = new Font("Segoe UI", 10F);
             txtPassword.Location = new Point(40, 235);
             txtPassword.Name = "txtPassword";
@@ -132,6 +136,7 @@
             // txtUsername
             // 
             txtUsername.BorderStyle = BorderStyle.FixedSingle;
+            txtUsername.DataBindings.Add(new Binding("Text", logInDTOBindingSource, "Username", true));
             txtUsername.Font = new Font("Segoe UI", 10F);
             txtUsername.Location = new Point(40, 160);
             txtUsername.Name = "txtUsername";
@@ -171,6 +176,10 @@
             lblLogo.Text = "POS SYSTEM";
             lblLogo.TextAlign = ContentAlignment.MiddleCenter;
             // 
+            // logInDTOBindingSource
+            // 
+            logInDTOBindingSource.DataSource = typeof(Domain.Models.LogInDTO);
+            // 
             // FrmUserLogin
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -184,6 +193,7 @@
             Load += FrmUserLogin_Load;
             pnlLogin.ResumeLayout(false);
             pnlLogin.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)logInDTOBindingSource).EndInit();
             ResumeLayout(false);
         }
 
@@ -200,5 +210,6 @@
         private Label lblUsername;
         private Label lblSubtitle;
         private Label lblLogo;
+        private BindingSource logInDTOBindingSource;
     }
 }

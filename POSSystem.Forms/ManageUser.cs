@@ -1,0 +1,52 @@
+﻿using BaseProject.BaseClass;
+using BaseProject.Forms;
+using BaseProject.Functions;
+using BaseProject.Infrastructure;
+using POSSystem.Domain.Base;
+using POSSystem.Domain.Models;
+using POSSystem.Domain.Repositories;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace POSSystem.Forms {
+    public partial class ManageUser : BaseMaintainFormAsync {
+        private readonly IUserRepo _repo;
+        UserDTO myDTO = new UserDTO();
+        public ManageUser(IUserRepo repo) {
+            _repo = repo;
+            InitializeComponent();
+            BaseFunctionComboBox.FillCombo(cmbUserLevel, typeof(BaseCompanyConstants.UserLevel));
+        }
+
+        protected override async Task<bool> OnSaveAdd() {
+            var result = myDTO.Validate();
+            if (!result.Success) {
+                CBaseMessages.WarningMessage(result.Message, "Warning");
+                return false;
+            }
+            try {
+                await _repo.SaveData(myDTO);
+                return await Task.FromResult(true);
+            }
+            catch (Exception e) {
+                CBaseMessages.WarningMessage(e.Message, "Warning");
+            }
+            return await Task.FromResult(false);
+        }
+
+        private void ManageUser_Load(object sender, EventArgs e) {
+            userDTOBindingSource.DataSource = myDTO;
+        }
+        private void chkShowPassword_CheckedChanged(object sender, EventArgs e) {
+            txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
+            txtConfirmPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
+        }
+    }
+}

@@ -107,5 +107,10 @@ namespace POSSystem.Forms {
             frm.ShowDialog();
             return frm.IsDirty;
         }
+        public bool ManageUser() {
+            var frm = _serviceProvider.GetRequiredService<ManageUser>();
+            frm.ShowDialog();
+            return frm.IsDirty;
+        }
     }
 }

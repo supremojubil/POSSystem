@@ -55,6 +55,7 @@ namespace POSSystem
             // Forms.
             services.AddTransient<FrmUserLogin>();
             services.AddTransient<FrmMainNew>();
+            services.AddTransient<ManageUser>();
 
             // Application form coordinator.
             services.AddTransient<FormLayer>();

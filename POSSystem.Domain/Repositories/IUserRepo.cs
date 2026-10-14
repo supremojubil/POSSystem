@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 
 namespace POSSystem.Domain.Repositories {
     public interface IUserRepo : IRepositoryAsync<GetUserDTO, UserDTO, string> {
-
+        Task UpdatePassword(UserDTOPassword item);
+        Task<List<GetUserDTO>> SearchUser(string searchQuery);
     }
 }

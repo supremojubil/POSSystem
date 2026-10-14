@@ -14,6 +14,8 @@ namespace POSSystem.Domain.Models {
         [Required]
         public string Password { get; set; }
         [Required]
+        public string RetypePassword { get; set; }
+        [Required]
         public string UserLevel { get; set; }
         public string Status => BaseConstants.ACTIVE_STATUS;
         public DateTime DateCreated { get; set; } = DateTime.Now;
@@ -21,6 +23,9 @@ namespace POSSystem.Domain.Models {
         public override OperationResult Validate() {
             if (Error != null) {
                 return OperationResult.UnsuccessfuleResult(Error);
+            }
+            if (Password != RetypePassword) {
+                return OperationResult.UnsuccessfuleResult("Password mismatch!");
             }
             return OperationResult.SuccessResult;
         }
