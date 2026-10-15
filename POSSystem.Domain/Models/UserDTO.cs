@@ -21,7 +21,7 @@ namespace POSSystem.Domain.Models {
         public DateTime DateCreated { get; set; } = DateTime.Now;
         public string CreatedBy { get; set; } = BaseConstants.USERNAME ?? "";
         public override OperationResult Validate() {
-            if (Error != null) {
+            if (!string.IsNullOrWhiteSpace(Error)) {
                 return OperationResult.UnsuccessfuleResult(Error);
             }
             if (Password != RetypePassword) {

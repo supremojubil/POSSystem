@@ -11,7 +11,7 @@ namespace POSSystem.Domain.Models {
         [Required]
         public string UnitOfMeasure { get; set; }
         public override OperationResult Validate() {
-            if (Error != null) {
+            if (!string.IsNullOrEmpty(Error)) {
                 return OperationResult.UnsuccessfuleResult(Error);
             }
             return OperationResult.SuccessResult;

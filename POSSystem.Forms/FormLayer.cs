@@ -103,12 +103,37 @@ namespace POSSystem.Forms {
         #endregion
 
         public bool UserLogin() {
-            var frm = _serviceProvider.GetRequiredService<FrmUserLogin>();
-            frm.ShowDialog();
-            return frm.IsDirty;
+            using (var frm = _serviceProvider.GetRequiredService<FrmUserLogin>()) {
+                return frm.ShowDialog() == DialogResult.OK;
+            }
         }
         public bool ManageUser() {
             var frm = _serviceProvider.GetRequiredService<ManageUser>();
+            frm.ShowDialog();
+            return frm.IsDirty;
+        }
+        public bool ProductList() {
+            var frm = _serviceProvider.GetRequiredService<FrmProductList>();
+            frm.ShowDialog();
+            return frm.IsDirty;
+        }
+        public bool UnitOfMeasureList() {
+            var frm = _serviceProvider.GetRequiredService<FrmUnitOfMeasureList>();
+            frm.ShowDialog();
+            return frm.IsDirty;
+        }
+        public bool ManageUnit() {
+            var frm = _serviceProvider.GetRequiredService<ManageUnitOfMeasure>();
+            frm.ShowDialog();
+            return frm.IsDirty;
+        }
+        public bool ManageCategory() {
+            var frm = _serviceProvider.GetRequiredService<ManageProductCategory>();
+            frm.ShowDialog();
+            return frm.IsDirty;
+        }
+        public bool ProductCategoryList() {
+            var frm = _serviceProvider.GetRequiredService<FrmProductCategoryList>();
             frm.ShowDialog();
             return frm.IsDirty;
         }

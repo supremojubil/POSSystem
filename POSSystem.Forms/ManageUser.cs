@@ -32,7 +32,7 @@ namespace POSSystem.Forms {
                 return false;
             }
             try {
-                await _repo.SaveData(myDTO);
+                await _repo.SaveData(myDTO, "User");
                 return await Task.FromResult(true);
             }
             catch (Exception e) {
@@ -47,6 +47,12 @@ namespace POSSystem.Forms {
         private void chkShowPassword_CheckedChanged(object sender, EventArgs e) {
             txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
             txtConfirmPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
+        }
+
+        private void cmbUserLevel_SelectedIndexChanged(object sender, EventArgs e) {
+            if (cmbUserLevel.SelectedIndex != -1) {
+                myDTO.UserLevel = cmbUserLevel.Text;
+            }
         }
     }
 }

@@ -187,7 +187,7 @@
             // 
             // cmbUserLevel
             // 
-            cmbUserLevel.DataBindings.Add(new Binding("Text", userDTOBindingSource, "UserLevel", true));
+            cmbUserLevel.DataBindings.Add(new Binding("SelectedValue", userDTOBindingSource, "UserLevel", true));
             cmbUserLevel.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbUserLevel.FormattingEnabled = true;
             cmbUserLevel.Items.AddRange(new object[] { "Administrator", "Cashier" });
@@ -195,6 +195,7 @@
             cmbUserLevel.Name = "cmbUserLevel";
             cmbUserLevel.Size = new Size(260, 23);
             cmbUserLevel.TabIndex = 4;
+            cmbUserLevel.SelectedIndexChanged += cmbUserLevel_SelectedIndexChanged;
             // 
             // btnSave
             // 

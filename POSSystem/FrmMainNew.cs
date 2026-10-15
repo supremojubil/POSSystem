@@ -1,4 +1,6 @@
-﻿using System;
+﻿using POSSystem.Domain.Repositories;
+using POSSystem.Forms;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,7 +12,14 @@ using System.Windows.Forms;
 
 namespace POSSystem {
     public partial class FrmMainNew : Form {
-        public FrmMainNew() {
+        private readonly IUnitOfMeasureRepo _unitRepo;
+        private readonly IProductCategoryRepo _productCategoryRepo;
+        private readonly FormLayer _formCaller;
+
+        public FrmMainNew(FormLayer formCaller, IProductCategoryRepo productCategoryRepo, IUnitOfMeasureRepo unitOfMeasureRepo) {
+            _formCaller = formCaller;
+            _unitRepo = unitOfMeasureRepo;
+            _productCategoryRepo = productCategoryRepo;
             InitializeComponent();
             InitializeDashboard();
         }
@@ -28,7 +37,7 @@ namespace POSSystem {
         private void SetActiveButton(Button activeButton) {
             Button[] buttons = {
                 this.btnDashboard,
-                this.btnSales, 
+                this.btnSales,
                 this.btnProducts,
                 this.btnCustomers,
                 this.btnSuppliers,
@@ -45,6 +54,18 @@ namespace POSSystem {
             }
             activeButton.BackColor = Color.FromArgb(37, 99, 235);
             activeButton.ForeColor = Color.White;
+        }
+
+        private void btnProducts_Click(object sender, EventArgs e) {
+
+        }
+
+        private void btnUnitOfMeasure_Click(object sender, EventArgs e) {
+            _formCaller.UnitOfMeasureList();
+        }
+
+        private void btnProductCategory_Click(object sender, EventArgs e) {
+            _formCaller.ProductCategoryList();
         }
     }
 }

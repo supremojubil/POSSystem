@@ -11,7 +11,10 @@ namespace POSSystem.Domain.Models {
         [Required]
         public string ProductCategory { get; set; }
         public override OperationResult Validate() {
-            throw new NotImplementedException();
+            if (!string.IsNullOrEmpty(Error)) {
+                return OperationResult.UnsuccessfuleResult(Error);
+            }
+            return OperationResult.SuccessResult;
         }
     }
 }

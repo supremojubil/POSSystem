@@ -8,7 +8,7 @@ namespace POSSystem.Domain.Base {
     public class BaseCompanyConstants {
         public enum UserLevel {
             SystemAdministrator,
-            Secretary,
+            Cashier,
         }
     }
 }

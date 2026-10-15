@@ -14,7 +14,6 @@ using System.Windows.Forms;
 
 namespace POSSystem.Forms {
     public partial class FrmUserLogin : Form {
-        public bool IsDirty { get; private set; }
         private readonly IUserRepo _repo;
         private readonly FormLayer _formCaller;
         LogInDTO myDTO = new LogInDTO();
@@ -22,7 +21,6 @@ namespace POSSystem.Forms {
             _repo = repo;
             _formCaller = formCaller;
             InitializeComponent();
-            IsDirty = false;
         }
 
         private void FrmUserLogin_Load(object sender, EventArgs e) {
@@ -35,6 +33,7 @@ namespace POSSystem.Forms {
         }
 
         private async void btnLogin_Click(object sender, EventArgs e) {
+            btnLogin.Enabled = false;
             try {
                 var users = await _repo.GetAllAsync();
                 if (users.Count() == 0) {
@@ -48,17 +47,18 @@ namespace POSSystem.Forms {
                         CBaseMessages.ShowMessage("Invalid User!", "Please enter the correct username and password.", "Warning", CBaseMessages.MSGWARNING);
                         txtUsername.Focus();
                         txtPassword.Clear();
-                        //return false;
+                        return;
                     }
                     else {
                         if (result.Status == BaseConstants.INACTIVE_STATUS) {
                             CBaseMessages.ShowMessage("Inactive User!", "Please enter the correct username and password.", "Warning", CBaseMessages.MSGWARNING);
-                            //return false;
+                            return;
                         }
                         Global.CurrentUser = result;
                         BaseConstants.USERNAME = result.Username;
                         BaseConstants.ACCESS = result.UserLevel;
-                        //return true;
+                        DialogResult = DialogResult.OK;
+                        Close();
                     }
                 }
             }
@@ -67,7 +67,9 @@ namespace POSSystem.Forms {
                 //return false;
             }
             finally {
-
+                if (!IsDisposed && DialogResult != DialogResult.OK) {
+                    btnLogin.Enabled = true;
+                }
             }
         }
 

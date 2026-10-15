@@ -1,5 +1,6 @@
 using BaseProject.BaseClass;
 using Microsoft.Extensions.DependencyInjection;
+using POSSystem.Domain.Models;
 using POSSystem.Domain.Repositories;
 using POSSystem.Domain.Services;
 using POSSystem.Forms;
@@ -51,11 +52,18 @@ namespace POSSystem
 
             // Repositories.
             services.AddTransient<IUserRepo, UserRepo>();
+            services.AddTransient<IUnitOfMeasureRepo, UnitOfMeasureRepo>();
+            services.AddTransient<IProductCategoryRepo, ProductCategoryRepo>();
 
             // Forms.
             services.AddTransient<FrmUserLogin>();
             services.AddTransient<FrmMainNew>();
             services.AddTransient<ManageUser>();
+            services.AddTransient<FrmUnitOfMeasureList>();
+            services.AddTransient<ManageUnitOfMeasure>();
+            services.AddTransient<FrmProductList>();
+            services.AddTransient<FrmProductCategoryList>();
+            services.AddTransient<ManageProductCategory>();
 
             // Application form coordinator.
             services.AddTransient<FormLayer>();
