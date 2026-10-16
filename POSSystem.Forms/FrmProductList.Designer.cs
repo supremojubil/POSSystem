@@ -75,11 +75,11 @@
             // pnlInfoText
             // 
             pnlInfoText.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlInfoText.Size = new Size(1489, 63);
+            pnlInfoText.Size = new Size(1533, 63);
             // 
             // lblInfoMessage
             // 
-            lblInfoMessage.Size = new Size(1489, 48);
+            lblInfoMessage.Size = new Size(1533, 48);
             // 
             // getProductDTODGV
             // 
