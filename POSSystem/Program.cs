@@ -64,6 +64,8 @@ namespace POSSystem
             services.AddTransient<FrmProductList>();
             services.AddTransient<FrmProductCategoryList>();
             services.AddTransient<ManageProductCategory>();
+            services.AddTransient<FrmUserList>();
+
 
             // Application form coordinator.
             services.AddTransient<FormLayer>();

@@ -23,11 +23,32 @@
         /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent() {
+            components = new System.ComponentModel.Container();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            getProductDTODGV = new DataGridView();
+            productCodeDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            descriptionDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            unitOfMeasureDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            productCategoryDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            retailPriceDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            aveCostDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            statusDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            dateCreatedDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            createdByDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            dateUpdatedDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            updatedByDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            dateCancelledDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            cancelledByDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            cancelRemarksDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            getProductDTOBindingSource = new BindingSource(components);
             pnlBaseBottom.SuspendLayout();
             pnlBottomButtonHolder.SuspendLayout();
             pnlInfo.SuspendLayout();
             pnlInfoText.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picInfo).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)getProductDTODGV).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)getProductDTOBindingSource).BeginInit();
             SuspendLayout();
             // 
             // pnlBaseToolStrip
@@ -54,28 +75,177 @@
             // pnlInfoText
             // 
             pnlInfoText.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlInfoText.Size = new Size(829, 63);
+            pnlInfoText.Size = new Size(1489, 63);
             // 
             // lblInfoMessage
             // 
-            lblInfoMessage.Size = new Size(829, 48);
+            lblInfoMessage.Size = new Size(1489, 48);
+            // 
+            // getProductDTODGV
+            // 
+            getProductDTODGV.AllowUserToAddRows = false;
+            getProductDTODGV.AllowUserToDeleteRows = false;
+            getProductDTODGV.AutoGenerateColumns = false;
+            getProductDTODGV.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            getProductDTODGV.Columns.AddRange(new DataGridViewColumn[] { productCodeDataGridViewTextBoxColumn, descriptionDataGridViewTextBoxColumn, unitOfMeasureDataGridViewTextBoxColumn, productCategoryDataGridViewTextBoxColumn, retailPriceDataGridViewTextBoxColumn, aveCostDataGridViewTextBoxColumn, statusDataGridViewTextBoxColumn, dateCreatedDataGridViewTextBoxColumn, createdByDataGridViewTextBoxColumn, dateUpdatedDataGridViewTextBoxColumn, updatedByDataGridViewTextBoxColumn, dateCancelledDataGridViewTextBoxColumn, cancelledByDataGridViewTextBoxColumn, cancelRemarksDataGridViewTextBoxColumn });
+            getProductDTODGV.DataSource = getProductDTOBindingSource;
+            getProductDTODGV.Dock = DockStyle.Fill;
+            getProductDTODGV.Location = new Point(0, 108);
+            getProductDTODGV.Name = "getProductDTODGV";
+            getProductDTODGV.ReadOnly = true;
+            getProductDTODGV.Size = new Size(844, 508);
+            getProductDTODGV.TabIndex = 4;
+            // 
+            // productCodeDataGridViewTextBoxColumn
+            // 
+            productCodeDataGridViewTextBoxColumn.DataPropertyName = "ProductCode";
+            productCodeDataGridViewTextBoxColumn.HeaderText = "ProductCode";
+            productCodeDataGridViewTextBoxColumn.Name = "productCodeDataGridViewTextBoxColumn";
+            productCodeDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // descriptionDataGridViewTextBoxColumn
+            // 
+            descriptionDataGridViewTextBoxColumn.DataPropertyName = "Description";
+            descriptionDataGridViewTextBoxColumn.HeaderText = "Description";
+            descriptionDataGridViewTextBoxColumn.Name = "descriptionDataGridViewTextBoxColumn";
+            descriptionDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // unitOfMeasureDataGridViewTextBoxColumn
+            // 
+            unitOfMeasureDataGridViewTextBoxColumn.DataPropertyName = "UnitOfMeasure";
+            unitOfMeasureDataGridViewTextBoxColumn.HeaderText = "UnitOfMeasure";
+            unitOfMeasureDataGridViewTextBoxColumn.Name = "unitOfMeasureDataGridViewTextBoxColumn";
+            unitOfMeasureDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // productCategoryDataGridViewTextBoxColumn
+            // 
+            productCategoryDataGridViewTextBoxColumn.DataPropertyName = "ProductCategory";
+            productCategoryDataGridViewTextBoxColumn.HeaderText = "ProductCategory";
+            productCategoryDataGridViewTextBoxColumn.Name = "productCategoryDataGridViewTextBoxColumn";
+            productCategoryDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // retailPriceDataGridViewTextBoxColumn
+            // 
+            retailPriceDataGridViewTextBoxColumn.DataPropertyName = "RetailPrice";
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle1.Format = "N2";
+            dataGridViewCellStyle1.NullValue = null;
+            retailPriceDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle1;
+            retailPriceDataGridViewTextBoxColumn.HeaderText = "RetailPrice";
+            retailPriceDataGridViewTextBoxColumn.Name = "retailPriceDataGridViewTextBoxColumn";
+            retailPriceDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // aveCostDataGridViewTextBoxColumn
+            // 
+            aveCostDataGridViewTextBoxColumn.DataPropertyName = "AveCost";
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle2.Format = "N2";
+            dataGridViewCellStyle2.NullValue = null;
+            aveCostDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle2;
+            aveCostDataGridViewTextBoxColumn.HeaderText = "AveCost";
+            aveCostDataGridViewTextBoxColumn.Name = "aveCostDataGridViewTextBoxColumn";
+            aveCostDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // statusDataGridViewTextBoxColumn
+            // 
+            statusDataGridViewTextBoxColumn.DataPropertyName = "Status";
+            statusDataGridViewTextBoxColumn.HeaderText = "Status";
+            statusDataGridViewTextBoxColumn.Name = "statusDataGridViewTextBoxColumn";
+            statusDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // dateCreatedDataGridViewTextBoxColumn
+            // 
+            dateCreatedDataGridViewTextBoxColumn.DataPropertyName = "DateCreated";
+            dateCreatedDataGridViewTextBoxColumn.HeaderText = "DateCreated";
+            dateCreatedDataGridViewTextBoxColumn.Name = "dateCreatedDataGridViewTextBoxColumn";
+            dateCreatedDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // createdByDataGridViewTextBoxColumn
+            // 
+            createdByDataGridViewTextBoxColumn.DataPropertyName = "CreatedBy";
+            createdByDataGridViewTextBoxColumn.HeaderText = "CreatedBy";
+            createdByDataGridViewTextBoxColumn.Name = "createdByDataGridViewTextBoxColumn";
+            createdByDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // dateUpdatedDataGridViewTextBoxColumn
+            // 
+            dateUpdatedDataGridViewTextBoxColumn.DataPropertyName = "DateUpdated";
+            dateUpdatedDataGridViewTextBoxColumn.HeaderText = "DateUpdated";
+            dateUpdatedDataGridViewTextBoxColumn.Name = "dateUpdatedDataGridViewTextBoxColumn";
+            dateUpdatedDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // updatedByDataGridViewTextBoxColumn
+            // 
+            updatedByDataGridViewTextBoxColumn.DataPropertyName = "UpdatedBy";
+            updatedByDataGridViewTextBoxColumn.HeaderText = "UpdatedBy";
+            updatedByDataGridViewTextBoxColumn.Name = "updatedByDataGridViewTextBoxColumn";
+            updatedByDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // dateCancelledDataGridViewTextBoxColumn
+            // 
+            dateCancelledDataGridViewTextBoxColumn.DataPropertyName = "DateCancelled";
+            dateCancelledDataGridViewTextBoxColumn.HeaderText = "DateCancelled";
+            dateCancelledDataGridViewTextBoxColumn.Name = "dateCancelledDataGridViewTextBoxColumn";
+            dateCancelledDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // cancelledByDataGridViewTextBoxColumn
+            // 
+            cancelledByDataGridViewTextBoxColumn.DataPropertyName = "CancelledBy";
+            cancelledByDataGridViewTextBoxColumn.HeaderText = "CancelledBy";
+            cancelledByDataGridViewTextBoxColumn.Name = "cancelledByDataGridViewTextBoxColumn";
+            cancelledByDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // cancelRemarksDataGridViewTextBoxColumn
+            // 
+            cancelRemarksDataGridViewTextBoxColumn.DataPropertyName = "CancelRemarks";
+            cancelRemarksDataGridViewTextBoxColumn.HeaderText = "CancelRemarks";
+            cancelRemarksDataGridViewTextBoxColumn.Name = "cancelRemarksDataGridViewTextBoxColumn";
+            cancelRemarksDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // getProductDTOBindingSource
+            // 
+            getProductDTOBindingSource.DataSource = typeof(Domain.GetModels.GetProductDTO);
             // 
             // FrmProductList
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(844, 679);
+            Controls.Add(getProductDTODGV);
             Name = "FrmProductList";
             Text = "FrmProductList";
+            Controls.SetChildIndex(pnlBaseBottom, 0);
+            Controls.SetChildIndex(pnlInfo, 0);
+            Controls.SetChildIndex(pnlBaseToolStrip, 0);
+            Controls.SetChildIndex(getProductDTODGV, 0);
             pnlBaseBottom.ResumeLayout(false);
             pnlBottomButtonHolder.ResumeLayout(false);
             pnlInfo.ResumeLayout(false);
             pnlInfoText.ResumeLayout(false);
             pnlInfoText.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picInfo).EndInit();
+            ((System.ComponentModel.ISupportInitialize)getProductDTODGV).EndInit();
+            ((System.ComponentModel.ISupportInitialize)getProductDTOBindingSource).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
+
+        private DataGridView getProductDTODGV;
+        private BindingSource getProductDTOBindingSource;
+        private DataGridViewTextBoxColumn productCodeDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn descriptionDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn unitOfMeasureDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn productCategoryDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn retailPriceDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn aveCostDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn statusDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn dateCreatedDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn createdByDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn dateUpdatedDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn updatedByDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn dateCancelledDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn cancelledByDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn cancelRemarksDataGridViewTextBoxColumn;
     }
 }

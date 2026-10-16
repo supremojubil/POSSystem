@@ -23,8 +23,11 @@
         /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent() {
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             pnlSidebar = new Panel();
+            btnProductCategory = new Button();
+            btnUnitOfMeasure = new Button();
+            lblInventoryManagement = new Label();
             btnLogout = new Button();
             btnSettings = new Button();
             btnReports = new Button();
@@ -80,9 +83,7 @@
             lblUser = new Label();
             lblDate = new Label();
             lblPageTitle = new Label();
-            lblInventoryManagement = new Label();
-            btnProductCategory = new Button();
-            btnUnitOfMeasure = new Button();
+            btnUserList = new Button();
             pnlSidebar.SuspendLayout();
             pnlLogo.SuspendLayout();
             pnlMain.SuspendLayout();
@@ -101,6 +102,7 @@
             // pnlSidebar
             // 
             pnlSidebar.BackColor = Color.FromArgb(31, 41, 55);
+            pnlSidebar.Controls.Add(btnUserList);
             pnlSidebar.Controls.Add(btnProductCategory);
             pnlSidebar.Controls.Add(btnUnitOfMeasure);
             pnlSidebar.Controls.Add(lblInventoryManagement);
@@ -126,6 +128,51 @@
             pnlSidebar.Size = new Size(230, 823);
             pnlSidebar.TabIndex = 1;
             // 
+            // btnProductCategory
+            // 
+            btnProductCategory.BackColor = Color.FromArgb(31, 41, 55);
+            btnProductCategory.FlatAppearance.BorderSize = 0;
+            btnProductCategory.FlatStyle = FlatStyle.Flat;
+            btnProductCategory.Font = new Font("Segoe UI", 9.5F);
+            btnProductCategory.ForeColor = Color.FromArgb(209, 213, 219);
+            btnProductCategory.Location = new Point(11, 469);
+            btnProductCategory.Name = "btnProductCategory";
+            btnProductCategory.Padding = new Padding(12, 0, 0, 0);
+            btnProductCategory.Size = new Size(206, 34);
+            btnProductCategory.TabIndex = 18;
+            btnProductCategory.Text = "📦   Product Category";
+            btnProductCategory.TextAlign = ContentAlignment.MiddleLeft;
+            btnProductCategory.UseVisualStyleBackColor = false;
+            btnProductCategory.Click += btnProductCategory_Click;
+            // 
+            // btnUnitOfMeasure
+            // 
+            btnUnitOfMeasure.BackColor = Color.FromArgb(31, 41, 55);
+            btnUnitOfMeasure.FlatAppearance.BorderSize = 0;
+            btnUnitOfMeasure.FlatStyle = FlatStyle.Flat;
+            btnUnitOfMeasure.Font = new Font("Segoe UI", 9.5F);
+            btnUnitOfMeasure.ForeColor = Color.FromArgb(209, 213, 219);
+            btnUnitOfMeasure.Location = new Point(11, 435);
+            btnUnitOfMeasure.Name = "btnUnitOfMeasure";
+            btnUnitOfMeasure.Padding = new Padding(12, 0, 0, 0);
+            btnUnitOfMeasure.Size = new Size(206, 34);
+            btnUnitOfMeasure.TabIndex = 17;
+            btnUnitOfMeasure.Text = "📏   Unit of Measure";
+            btnUnitOfMeasure.TextAlign = ContentAlignment.MiddleLeft;
+            btnUnitOfMeasure.UseVisualStyleBackColor = false;
+            btnUnitOfMeasure.Click += btnUnitOfMeasure_Click;
+            // 
+            // lblInventoryManagement
+            // 
+            lblInventoryManagement.AutoSize = true;
+            lblInventoryManagement.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
+            lblInventoryManagement.ForeColor = Color.FromArgb(107, 114, 128);
+            lblInventoryManagement.Location = new Point(20, 416);
+            lblInventoryManagement.Name = "lblInventoryManagement";
+            lblInventoryManagement.Size = new Size(154, 13);
+            lblInventoryManagement.TabIndex = 16;
+            lblInventoryManagement.Text = "INVENTORY MANAGEMENT";
+            // 
             // btnLogout
             // 
             btnLogout.BackColor = Color.FromArgb(31, 41, 55);
@@ -150,7 +197,7 @@
             btnSettings.FlatStyle = FlatStyle.Flat;
             btnSettings.Font = new Font("Segoe UI", 9.5F);
             btnSettings.ForeColor = Color.FromArgb(209, 213, 219);
-            btnSettings.Location = new Point(12, 650);
+            btnSettings.Location = new Point(12, 692);
             btnSettings.Name = "btnSettings";
             btnSettings.Padding = new Padding(12, 0, 0, 0);
             btnSettings.Size = new Size(206, 34);
@@ -166,7 +213,7 @@
             btnReports.FlatStyle = FlatStyle.Flat;
             btnReports.Font = new Font("Segoe UI", 9.5F);
             btnReports.ForeColor = Color.FromArgb(209, 213, 219);
-            btnReports.Location = new Point(12, 616);
+            btnReports.Location = new Point(12, 658);
             btnReports.Name = "btnReports";
             btnReports.Padding = new Padding(12, 0, 0, 0);
             btnReports.Size = new Size(206, 34);
@@ -459,14 +506,14 @@
             dgvRecentTransactions.BorderStyle = BorderStyle.None;
             dgvRecentTransactions.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvRecentTransactions.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = Color.FromArgb(249, 250, 251);
-            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            dataGridViewCellStyle5.ForeColor = Color.FromArgb(75, 85, 99);
-            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
-            dgvRecentTransactions.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(249, 250, 251);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = Color.FromArgb(75, 85, 99);
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvRecentTransactions.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvRecentTransactions.ColumnHeadersHeight = 35;
             dgvRecentTransactions.EnableHeadersVisualStyles = false;
             dgvRecentTransactions.Location = new Point(20, 55);
@@ -849,50 +896,22 @@
             lblPageTitle.TabIndex = 0;
             lblPageTitle.Text = "Dashboard";
             // 
-            // lblInventoryManagement
+            // btnUserList
             // 
-            lblInventoryManagement.AutoSize = true;
-            lblInventoryManagement.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
-            lblInventoryManagement.ForeColor = Color.FromArgb(107, 114, 128);
-            lblInventoryManagement.Location = new Point(20, 416);
-            lblInventoryManagement.Name = "lblInventoryManagement";
-            lblInventoryManagement.Size = new Size(154, 13);
-            lblInventoryManagement.TabIndex = 16;
-            lblInventoryManagement.Text = "INVENTORY MANAGEMENT";
-            // 
-            // btnProductCategory
-            // 
-            btnProductCategory.BackColor = Color.FromArgb(31, 41, 55);
-            btnProductCategory.FlatAppearance.BorderSize = 0;
-            btnProductCategory.FlatStyle = FlatStyle.Flat;
-            btnProductCategory.Font = new Font("Segoe UI", 9.5F);
-            btnProductCategory.ForeColor = Color.FromArgb(209, 213, 219);
-            btnProductCategory.Location = new Point(11, 469);
-            btnProductCategory.Name = "btnProductCategory";
-            btnProductCategory.Padding = new Padding(12, 0, 0, 0);
-            btnProductCategory.Size = new Size(206, 34);
-            btnProductCategory.TabIndex = 18;
-            btnProductCategory.Text = "📦   Product Category";
-            btnProductCategory.TextAlign = ContentAlignment.MiddleLeft;
-            btnProductCategory.UseVisualStyleBackColor = false;
-            btnProductCategory.Click += btnProductCategory_Click;
-            // 
-            // btnUnitOfMeasure
-            // 
-            btnUnitOfMeasure.BackColor = Color.FromArgb(31, 41, 55);
-            btnUnitOfMeasure.FlatAppearance.BorderSize = 0;
-            btnUnitOfMeasure.FlatStyle = FlatStyle.Flat;
-            btnUnitOfMeasure.Font = new Font("Segoe UI", 9.5F);
-            btnUnitOfMeasure.ForeColor = Color.FromArgb(209, 213, 219);
-            btnUnitOfMeasure.Location = new Point(11, 435);
-            btnUnitOfMeasure.Name = "btnUnitOfMeasure";
-            btnUnitOfMeasure.Padding = new Padding(12, 0, 0, 0);
-            btnUnitOfMeasure.Size = new Size(206, 34);
-            btnUnitOfMeasure.TabIndex = 17;
-            btnUnitOfMeasure.Text = "📏   Unit of Measure";
-            btnUnitOfMeasure.TextAlign = ContentAlignment.MiddleLeft;
-            btnUnitOfMeasure.UseVisualStyleBackColor = false;
-            btnUnitOfMeasure.Click += btnUnitOfMeasure_Click;
+            btnUserList.BackColor = Color.FromArgb(31, 41, 55);
+            btnUserList.FlatAppearance.BorderSize = 0;
+            btnUserList.FlatStyle = FlatStyle.Flat;
+            btnUserList.Font = new Font("Segoe UI", 9.5F);
+            btnUserList.ForeColor = Color.FromArgb(209, 213, 219);
+            btnUserList.Location = new Point(11, 610);
+            btnUserList.Name = "btnUserList";
+            btnUserList.Padding = new Padding(12, 0, 0, 0);
+            btnUserList.Size = new Size(206, 34);
+            btnUserList.TabIndex = 19;
+            btnUserList.Text = "👤   User List ";
+            btnUserList.TextAlign = ContentAlignment.MiddleLeft;
+            btnUserList.UseVisualStyleBackColor = false;
+            btnUserList.Click += btnUserList_Click;
             // 
             // FrmMainNew
             // 
@@ -991,5 +1010,6 @@
         private Button btnProductCategory;
         private Button btnUnitOfMeasure;
         private Label lblInventoryManagement;
+        private Button btnUserList;
     }
 }

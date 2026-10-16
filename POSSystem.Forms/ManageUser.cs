@@ -42,6 +42,12 @@ namespace POSSystem.Forms {
         }
 
         private void ManageUser_Load(object sender, EventArgs e) {
+            switch (FormMode) {
+                case Form_Mode.Add:
+                    break;
+                case Form_Mode.Update:
+                    break;
+            }
             userDTOBindingSource.DataSource = myDTO;
         }
         private void chkShowPassword_CheckedChanged(object sender, EventArgs e) {

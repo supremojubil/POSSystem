@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using BaseProject.Forms;
+using Microsoft.Extensions.DependencyInjection;
 using POSSystem.Domain.Repositories;
 using System;
 using System.Collections.Generic;
@@ -107,8 +108,9 @@ namespace POSSystem.Forms {
                 return frm.ShowDialog() == DialogResult.OK;
             }
         }
-        public bool ManageUser() {
+        public bool ManageUser(string username = "") {
             var frm = _serviceProvider.GetRequiredService<ManageUser>();
+            frm.FormMode = string.IsNullOrEmpty(username) ? BaseMaintainFormAsync.Form_Mode.Add : BaseMaintainFormAsync.Form_Mode.Update;
             frm.ShowDialog();
             return frm.IsDirty;
         }
@@ -134,6 +136,11 @@ namespace POSSystem.Forms {
         }
         public bool ProductCategoryList() {
             var frm = _serviceProvider.GetRequiredService<FrmProductCategoryList>();
+            frm.ShowDialog();
+            return frm.IsDirty;
+        }
+        public bool UserList() {
+            var frm = _serviceProvider.GetRequiredService<FrmUserList>();
             frm.ShowDialog();
             return frm.IsDirty;
         }

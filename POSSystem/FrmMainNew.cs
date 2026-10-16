@@ -67,5 +67,9 @@ namespace POSSystem {
         private void btnProductCategory_Click(object sender, EventArgs e) {
             _formCaller.ProductCategoryList();
         }
+
+        private void btnUserList_Click(object sender, EventArgs e) {
+            _formCaller.UserList();
+        }
     }
 }
