@@ -1,6 +1,7 @@
 ﻿using BaseProject.Forms;
 using BaseProject.Functions;
 using POSSystem.Domain.Repositories;
+using BaseProject.Infrastructure;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -29,7 +30,7 @@ namespace POSSystem.Forms {
 
         protected override async Task<bool> DeleteItem() {
             if (BaseFunctionDGV.GetKey(getWarehouseListDTODGV, WarehouseCode.Index, out string sout)) {
-                return await _repo.DeleteData(sout, "Unit");
+                return await _repo.DeleteData(sout, "Warehouse");
             }
             return false;
         }

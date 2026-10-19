@@ -25,8 +25,10 @@
         private void InitializeComponent() {
             components = new System.ComponentModel.Container();
             unitOfMeasureDTODataGridView = new DataGridView();
-            unitOfMeasureDTOBindingSource = new BindingSource(components);
             UnitOfMeasure = new DataGridViewTextBoxColumn();
+            unitOfMeasureDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            isValidDataGridViewCheckBoxColumn = new DataGridViewCheckBoxColumn();
+            unitOfMeasureDTOBindingSource = new BindingSource(components);
             pnlBaseBottom.SuspendLayout();
             pnlBottomButtonHolder.SuspendLayout();
             pnlInfo.SuspendLayout();
@@ -74,7 +76,7 @@
             // 
             unitOfMeasureDTODataGridView.AutoGenerateColumns = false;
             unitOfMeasureDTODataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            unitOfMeasureDTODataGridView.Columns.AddRange(new DataGridViewColumn[] { UnitOfMeasure });
+            unitOfMeasureDTODataGridView.Columns.AddRange(new DataGridViewColumn[] { UnitOfMeasure, unitOfMeasureDataGridViewTextBoxColumn, isValidDataGridViewCheckBoxColumn });
             unitOfMeasureDTODataGridView.DataSource = unitOfMeasureDTOBindingSource;
             unitOfMeasureDTODataGridView.Dock = DockStyle.Fill;
             unitOfMeasureDTODataGridView.Location = new Point(0, 108);
@@ -82,16 +84,29 @@
             unitOfMeasureDTODataGridView.Size = new Size(487, 370);
             unitOfMeasureDTODataGridView.TabIndex = 4;
             // 
-            // unitOfMeasureDTOBindingSource
-            // 
-            unitOfMeasureDTOBindingSource.DataSource = typeof(Domain.Models.UnitOfMeasureDTO);
-            // 
             // UnitOfMeasure
             // 
             UnitOfMeasure.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             UnitOfMeasure.DataPropertyName = "UnitOfMeasure";
             UnitOfMeasure.HeaderText = "UnitOfMeasure";
             UnitOfMeasure.Name = "UnitOfMeasure";
+            // 
+            // unitOfMeasureDataGridViewTextBoxColumn
+            // 
+            unitOfMeasureDataGridViewTextBoxColumn.DataPropertyName = "UnitOfMeasure";
+            unitOfMeasureDataGridViewTextBoxColumn.HeaderText = "UnitOfMeasure";
+            unitOfMeasureDataGridViewTextBoxColumn.Name = "unitOfMeasureDataGridViewTextBoxColumn";
+            // 
+            // isValidDataGridViewCheckBoxColumn
+            // 
+            isValidDataGridViewCheckBoxColumn.DataPropertyName = "IsValid";
+            isValidDataGridViewCheckBoxColumn.HeaderText = "IsValid";
+            isValidDataGridViewCheckBoxColumn.Name = "isValidDataGridViewCheckBoxColumn";
+            isValidDataGridViewCheckBoxColumn.ReadOnly = true;
+            // 
+            // unitOfMeasureDTOBindingSource
+            // 
+            unitOfMeasureDTOBindingSource.DataSource = typeof(Domain.Models.UnitOfMeasureDTO);
             // 
             // FrmUnitOfMeasureList
             // 
@@ -124,5 +139,7 @@
         private DataGridView unitOfMeasureDTODataGridView;
         private BindingSource unitOfMeasureDTOBindingSource;
         private DataGridViewTextBoxColumn UnitOfMeasure;
+        private DataGridViewTextBoxColumn unitOfMeasureDataGridViewTextBoxColumn;
+        private DataGridViewCheckBoxColumn isValidDataGridViewCheckBoxColumn;
     }
 }

@@ -54,6 +54,8 @@ namespace POSSystem
             services.AddTransient<IUserRepo, UserRepo>();
             services.AddTransient<IUnitOfMeasureRepo, UnitOfMeasureRepo>();
             services.AddTransient<IProductCategoryRepo, ProductCategoryRepo>();
+            services.AddTransient<IWarehouseListRepo, WarehouseListRepo>();
+            services.AddTransient<IProductRepo, ProductRepo>();
 
             // Forms.
             services.AddTransient<FrmUserLogin>();
@@ -65,7 +67,8 @@ namespace POSSystem
             services.AddTransient<FrmProductCategoryList>();
             services.AddTransient<ManageProductCategory>();
             services.AddTransient<FrmUserList>();
-
+            services.AddTransient<ManageWarehouseList>();
+            services.AddTransient<FrmWarehouseList>();
 
             // Application form coordinator.
             services.AddTransient<FormLayer>();

@@ -23,8 +23,9 @@
         /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent() {
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             pnlSidebar = new Panel();
+            btnUserList = new Button();
             btnProductCategory = new Button();
             btnUnitOfMeasure = new Button();
             lblInventoryManagement = new Label();
@@ -83,7 +84,6 @@
             lblUser = new Label();
             lblDate = new Label();
             lblPageTitle = new Label();
-            btnUserList = new Button();
             pnlSidebar.SuspendLayout();
             pnlLogo.SuspendLayout();
             pnlMain.SuspendLayout();
@@ -127,6 +127,23 @@
             pnlSidebar.Name = "pnlSidebar";
             pnlSidebar.Size = new Size(230, 823);
             pnlSidebar.TabIndex = 1;
+            // 
+            // btnUserList
+            // 
+            btnUserList.BackColor = Color.FromArgb(31, 41, 55);
+            btnUserList.FlatAppearance.BorderSize = 0;
+            btnUserList.FlatStyle = FlatStyle.Flat;
+            btnUserList.Font = new Font("Segoe UI", 9.5F);
+            btnUserList.ForeColor = Color.FromArgb(209, 213, 219);
+            btnUserList.Location = new Point(11, 610);
+            btnUserList.Name = "btnUserList";
+            btnUserList.Padding = new Padding(12, 0, 0, 0);
+            btnUserList.Size = new Size(206, 34);
+            btnUserList.TabIndex = 19;
+            btnUserList.Text = "👤   User List ";
+            btnUserList.TextAlign = ContentAlignment.MiddleLeft;
+            btnUserList.UseVisualStyleBackColor = false;
+            btnUserList.Click += btnUserList_Click;
             // 
             // btnProductCategory
             // 
@@ -296,6 +313,7 @@
             btnWarehouse.Text = "▥   Warehouse";
             btnWarehouse.TextAlign = ContentAlignment.MiddleLeft;
             btnWarehouse.UseVisualStyleBackColor = false;
+            btnWarehouse.Click += btnWarehouse_Click;
             // 
             // lblInventoryMenu
             // 
@@ -506,14 +524,14 @@
             dgvRecentTransactions.BorderStyle = BorderStyle.None;
             dgvRecentTransactions.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvRecentTransactions.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(249, 250, 251);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            dataGridViewCellStyle2.ForeColor = Color.FromArgb(75, 85, 99);
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dgvRecentTransactions.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(249, 250, 251);
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dataGridViewCellStyle1.ForeColor = Color.FromArgb(75, 85, 99);
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgvRecentTransactions.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvRecentTransactions.ColumnHeadersHeight = 35;
             dgvRecentTransactions.EnableHeadersVisualStyles = false;
             dgvRecentTransactions.Location = new Point(20, 55);
@@ -895,23 +913,6 @@
             lblPageTitle.Size = new Size(114, 28);
             lblPageTitle.TabIndex = 0;
             lblPageTitle.Text = "Dashboard";
-            // 
-            // btnUserList
-            // 
-            btnUserList.BackColor = Color.FromArgb(31, 41, 55);
-            btnUserList.FlatAppearance.BorderSize = 0;
-            btnUserList.FlatStyle = FlatStyle.Flat;
-            btnUserList.Font = new Font("Segoe UI", 9.5F);
-            btnUserList.ForeColor = Color.FromArgb(209, 213, 219);
-            btnUserList.Location = new Point(11, 610);
-            btnUserList.Name = "btnUserList";
-            btnUserList.Padding = new Padding(12, 0, 0, 0);
-            btnUserList.Size = new Size(206, 34);
-            btnUserList.TabIndex = 19;
-            btnUserList.Text = "👤   User List ";
-            btnUserList.TextAlign = ContentAlignment.MiddleLeft;
-            btnUserList.UseVisualStyleBackColor = false;
-            btnUserList.Click += btnUserList_Click;
             // 
             // FrmMainNew
             // 

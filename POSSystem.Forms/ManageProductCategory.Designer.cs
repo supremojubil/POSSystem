@@ -39,7 +39,7 @@
             // 
             // pnlBaseBottom
             // 
-            pnlBaseBottom.Location = new Point(0, 107);
+            pnlBaseBottom.Location = new Point(0, 181);
             pnlBaseBottom.Size = new Size(431, 63);
             // 
             // pnlBottomButtonHolder
@@ -54,10 +54,23 @@
             // 
             lblBase.Size = new Size(431, 3);
             // 
+            // picInfo
+            // 
+            picInfo.Image = Properties.Resources.product_management;
+            // 
+            // lblInfoMessage
+            // 
+            lblInfoMessage.Text = "This is where you can manage product category.";
+            // 
+            // lblInfoTitle
+            // 
+            lblInfoTitle.Size = new Size(104, 15);
+            lblInfoTitle.Text = "Product Category";
+            // 
             // txtBoxProductCategory
             // 
             txtBoxProductCategory.DataBindings.Add(new Binding("Text", productCategoryDTOBindingSource, "ProductCategory", true));
-            txtBoxProductCategory.Location = new Point(136, 41);
+            txtBoxProductCategory.Location = new Point(138, 109);
             txtBoxProductCategory.Name = "txtBoxProductCategory";
             txtBoxProductCategory.Size = new Size(259, 23);
             txtBoxProductCategory.TabIndex = 2;
@@ -69,7 +82,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(27, 45);
+            label1.Location = new Point(29, 113);
             label1.Name = "label1";
             label1.Size = new Size(103, 15);
             label1.TabIndex = 3;
@@ -84,9 +97,12 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(431, 170);
+            ClientSize = new Size(431, 244);
             Controls.Add(label1);
             Controls.Add(txtBoxProductCategory);
+            InfoImage = Properties.Resources.product_management;
+            InfoText1 = "Product Category";
+            InfoText2 = "This is where you can manage product category.";
             Name = "ManageProductCategory";
             Text = "Manage Product Category";
             Load += ManageProductCategory_Load;

@@ -144,5 +144,15 @@ namespace POSSystem.Forms {
             frm.ShowDialog();
             return frm.IsDirty;
         }
+        public bool ManageWarehouse() {
+            var frm = _serviceProvider.GetRequiredService<ManageWarehouseList>();
+            frm.ShowDialog();
+            return frm.IsDirty;
+        }
+        public bool WarehouseList() {
+            var frm = _serviceProvider.GetRequiredService<FrmWarehouseList>();
+            frm.ShowDialog();
+            return frm.IsDirty;
+        }
     }
 }

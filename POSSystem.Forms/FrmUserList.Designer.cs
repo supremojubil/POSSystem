@@ -43,25 +43,25 @@
             // pnlBaseToolStrip
             // 
             pnlBaseToolStrip.Location = new Point(0, 148);
-            pnlBaseToolStrip.Size = new Size(628, 31);
+            pnlBaseToolStrip.Size = new Size(690, 31);
             // 
             // pnlBaseBottom
             // 
             pnlBaseBottom.Location = new Point(0, 475);
-            pnlBaseBottom.Size = new Size(628, 63);
+            pnlBaseBottom.Size = new Size(690, 63);
             // 
             // pnlBottomButtonHolder
             // 
-            pnlBottomButtonHolder.Location = new Point(388, 3);
+            pnlBottomButtonHolder.Location = new Point(450, 3);
             // 
             // pnlInfo
             // 
             pnlInfo.Location = new Point(0, 77);
-            pnlInfo.Size = new Size(628, 71);
+            pnlInfo.Size = new Size(690, 71);
             // 
             // lblBase
             // 
-            lblBase.Size = new Size(628, 3);
+            lblBase.Size = new Size(690, 3);
             // 
             // picInfo
             // 
@@ -88,7 +88,7 @@
             getUserDTODGV.Location = new Point(0, 179);
             getUserDTODGV.Name = "getUserDTODGV";
             getUserDTODGV.ReadOnly = true;
-            getUserDTODGV.Size = new Size(628, 296);
+            getUserDTODGV.Size = new Size(690, 296);
             getUserDTODGV.TabIndex = 5;
             // 
             // statusDataGridViewTextBoxColumn
@@ -137,7 +137,7 @@
             AllowView = false;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(628, 538);
+            ClientSize = new Size(690, 538);
             Controls.Add(getUserDTODGV);
             InfoImage = Properties.Resources.team;
             InfoText1 = "User List";
