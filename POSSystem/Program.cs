@@ -1,5 +1,6 @@
 using BaseProject.BaseClass;
 using Microsoft.Extensions.DependencyInjection;
+using POSSystem.Domain;
 using POSSystem.Domain.Models;
 using POSSystem.Domain.Repositories;
 using POSSystem.Domain.Services;
@@ -50,6 +51,12 @@ namespace POSSystem
             // Services.
             services.AddTransient<IConnectivityServices, ConnectivityService>();
 
+            //Mapper
+            // Mapper
+            services.AddAutoMapper(
+                cfg => { },
+                typeof(MappingProfile)
+            );
             // Repositories.
             services.AddTransient<IUserRepo, UserRepo>();
             services.AddTransient<IUnitOfMeasureRepo, UnitOfMeasureRepo>();
@@ -64,6 +71,7 @@ namespace POSSystem
             services.AddTransient<FrmUnitOfMeasureList>();
             services.AddTransient<ManageUnitOfMeasure>();
             services.AddTransient<FrmProductList>();
+            services.AddTransient<ManageProduct>();
             services.AddTransient<FrmProductCategoryList>();
             services.AddTransient<ManageProductCategory>();
             services.AddTransient<FrmUserList>();

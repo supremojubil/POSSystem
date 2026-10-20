@@ -1,4 +1,5 @@
-﻿using BaseProject.BaseClass;
+﻿using AutoMapper;
+using BaseProject.BaseClass;
 using BaseProject.Forms;
 using BaseProject.Functions;
 using BaseProject.Infrastructure;
@@ -18,9 +19,12 @@ using System.Windows.Forms;
 namespace POSSystem.Forms {
     public partial class ManageUser : BaseMaintainFormAsync {
         private readonly IUserRepo _repo;
+        private readonly IMapper _mapper;
         UserDTO myDTO = new UserDTO();
-        public ManageUser(IUserRepo repo) {
+        public string m_Username;
+        public ManageUser(IUserRepo repo, IMapper mapper) {
             _repo = repo;
+            _mapper = mapper;
             InitializeComponent();
             BaseFunctionComboBox.FillCombo(cmbUserLevel, typeof(BaseCompanyConstants.UserLevel));
         }
@@ -41,11 +45,13 @@ namespace POSSystem.Forms {
             return await Task.FromResult(false);
         }
 
-        private void ManageUser_Load(object sender, EventArgs e) {
+        private async void ManageUser_Load(object sender, EventArgs e) {
             switch (FormMode) {
                 case Form_Mode.Add:
                     break;
                 case Form_Mode.Update:
+                    var tbl = await _repo.GetByIdAsync(m_Username);
+                    _mapper.Map(tbl, myDTO);
                     break;
             }
             userDTOBindingSource.DataSource = myDTO;

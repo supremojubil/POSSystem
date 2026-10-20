@@ -53,33 +53,44 @@
             // 
             // pnlBaseToolStrip
             // 
-            pnlBaseToolStrip.Size = new Size(844, 31);
+            pnlBaseToolStrip.Size = new Size(938, 31);
             // 
             // pnlBaseBottom
             // 
             pnlBaseBottom.Location = new Point(0, 616);
-            pnlBaseBottom.Size = new Size(844, 63);
+            pnlBaseBottom.Size = new Size(938, 63);
             // 
             // pnlBottomButtonHolder
             // 
-            pnlBottomButtonHolder.Location = new Point(604, 3);
+            pnlBottomButtonHolder.Location = new Point(698, 3);
             // 
             // pnlInfo
             // 
-            pnlInfo.Size = new Size(844, 77);
+            pnlInfo.Location = new Point(0, 77);
+            pnlInfo.Size = new Size(938, 77);
             // 
             // lblBase
             // 
-            lblBase.Size = new Size(844, 3);
+            lblBase.Size = new Size(938, 3);
             // 
             // pnlInfoText
             // 
             pnlInfoText.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlInfoText.Size = new Size(1533, 63);
+            pnlInfoText.Size = new Size(3691, 63);
+            // 
+            // picInfo
+            // 
+            picInfo.Image = Properties.Resources.products;
             // 
             // lblInfoMessage
             // 
-            lblInfoMessage.Size = new Size(1533, 48);
+            lblInfoMessage.Size = new Size(3691, 48);
+            lblInfoMessage.Text = "This is where you can manage product.";
+            // 
+            // lblInfoTitle
+            // 
+            lblInfoTitle.Size = new Size(73, 15);
+            lblInfoTitle.Text = "Product List";
             // 
             // getProductDTODGV
             // 
@@ -90,10 +101,10 @@
             getProductDTODGV.Columns.AddRange(new DataGridViewColumn[] { productCodeDataGridViewTextBoxColumn, descriptionDataGridViewTextBoxColumn, unitOfMeasureDataGridViewTextBoxColumn, productCategoryDataGridViewTextBoxColumn, retailPriceDataGridViewTextBoxColumn, aveCostDataGridViewTextBoxColumn, statusDataGridViewTextBoxColumn, dateCreatedDataGridViewTextBoxColumn, createdByDataGridViewTextBoxColumn, dateUpdatedDataGridViewTextBoxColumn, updatedByDataGridViewTextBoxColumn, dateCancelledDataGridViewTextBoxColumn, cancelledByDataGridViewTextBoxColumn, cancelRemarksDataGridViewTextBoxColumn });
             getProductDTODGV.DataSource = getProductDTOBindingSource;
             getProductDTODGV.Dock = DockStyle.Fill;
-            getProductDTODGV.Location = new Point(0, 108);
+            getProductDTODGV.Location = new Point(0, 185);
             getProductDTODGV.Name = "getProductDTODGV";
             getProductDTODGV.ReadOnly = true;
-            getProductDTODGV.Size = new Size(844, 508);
+            getProductDTODGV.Size = new Size(938, 431);
             getProductDTODGV.TabIndex = 4;
             // 
             // productCodeDataGridViewTextBoxColumn
@@ -208,12 +219,16 @@
             // 
             // FrmProductList
             // 
+            AllowView = false;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(844, 679);
+            ClientSize = new Size(938, 679);
             Controls.Add(getProductDTODGV);
+            InfoImage = Properties.Resources.products;
+            InfoText1 = "Product List";
+            InfoText2 = "This is where you can manage product.";
             Name = "FrmProductList";
-            Text = "FrmProductList";
+            Text = "Product List";
             Controls.SetChildIndex(pnlBaseBottom, 0);
             Controls.SetChildIndex(pnlInfo, 0);
             Controls.SetChildIndex(pnlBaseToolStrip, 0);

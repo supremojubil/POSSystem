@@ -5,6 +5,7 @@ using POSSystem.Domain.GetModels;
 using POSSystem.Domain.Helpers;
 using POSSystem.Domain.Models;
 using System;
+using System.Buffers;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -55,7 +56,7 @@ namespace POSSystem.Domain.Repositories {
 
         public async Task<GetProductDTO> GetByIdAsync(long id) {
             var httpClient = CreateConfiguredHttpClient();
-            HttpResponseMessage response = await httpClient.GetAsync($"{_apiEndPoint}/productCode?productCode={id}");
+            HttpResponseMessage response = await httpClient.GetAsync($"{_apiEndPoint}/productCode?id={id}");
             var returnContent = await response.Content.ReadAsStringAsync();
             if (!response.IsSuccessStatusCode) {
                 string errorMessage = ResponseExtractor.ExtractErrorMessage(returnContent);
@@ -65,7 +66,13 @@ namespace POSSystem.Domain.Repositories {
         }
 
         public async Task<List<GetProductDTO>> SearchProduct(string searchQuery, bool bAll = false) {
-            throw new NotImplementedException();
+            var httpClient = CreateConfiguredHttpClient();
+            string url = $"{_apiEndPoint}/Search?searchQuery={searchQuery}&bAll={bAll}";
+            var response = await httpClient.GetAsync(url);
+            response.EnsureSuccessStatusCode();
+            var content = await response.Content.ReadAsStringAsync();
+            var listToReturn = JsonConvert.DeserializeObject<List<GetProductDTO>>(content);
+            return listToReturn.ToList();
         }
 
         public async Task<GetProductDTO> UpdateTheDatabase(ProductDTO entity) {

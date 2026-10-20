@@ -57,7 +57,7 @@ namespace POSSystem {
         }
 
         private void btnProducts_Click(object sender, EventArgs e) {
-
+            _formCaller.ProductList();
         }
 
         private void btnUnitOfMeasure_Click(object sender, EventArgs e) {

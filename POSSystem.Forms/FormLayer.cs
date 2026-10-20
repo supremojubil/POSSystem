@@ -110,12 +110,20 @@ namespace POSSystem.Forms {
         }
         public bool ManageUser(string username = "") {
             var frm = _serviceProvider.GetRequiredService<ManageUser>();
+            frm.m_Username = username;
             frm.FormMode = string.IsNullOrEmpty(username) ? BaseMaintainFormAsync.Form_Mode.Add : BaseMaintainFormAsync.Form_Mode.Update;
             frm.ShowDialog();
             return frm.IsDirty;
         }
         public bool ProductList() {
             var frm = _serviceProvider.GetRequiredService<FrmProductList>();
+            frm.ShowDialog();
+            return frm.IsDirty;
+        }
+        public bool ManageProduct(long pCode = 0) {
+            var frm = _serviceProvider.GetRequiredService<ManageProduct>();
+            frm.m_ProductCode = pCode;
+            frm.FormMode = pCode <= 0 ? BaseMaintainFormAsync.Form_Mode.Add : BaseMaintainFormAsync.Form_Mode.Update;
             frm.ShowDialog();
             return frm.IsDirty;
         }
