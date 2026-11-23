@@ -9,6 +9,7 @@ namespace POSSystem.Domain.Base {
         public enum UserLevel {
             SystemAdministrator,
             Cashier,
+            Inventory
         }
     }
 }

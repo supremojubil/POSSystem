@@ -29,10 +29,10 @@ namespace POSSystem.Domain.Models {
         public string? CancelRemarks { get; set; }
         public override OperationResult Validate() {
             if (!string.IsNullOrEmpty(Error)) {
-                return OperationResult.UnsuccessfuleResult(Error);
+                return OperationResult.UnsuccessfulResult(Error);
             }
             if (RetailPrice == 0) {
-                return OperationResult.UnsuccessfuleResult("Retail Price must be greater than 0.");
+                return OperationResult.UnsuccessfulResult("Retail Price must be greater than 0.");
             }
             return OperationResult.SuccessResult;
         }

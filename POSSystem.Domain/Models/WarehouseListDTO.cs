@@ -13,7 +13,7 @@ namespace POSSystem.Domain.Models {
 
         public override OperationResult Validate() {
             if (!string.IsNullOrEmpty(Error)) {
-                return OperationResult.UnsuccessfuleResult(Error);
+                return OperationResult.UnsuccessfulResult(Error);
             }
             return OperationResult.SuccessResult;
         }

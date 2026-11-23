@@ -19,9 +19,9 @@ namespace POSSystem.Domain.Models {
 
         public override OperationResult Validate() {
             if (Error != null)
-                return OperationResult.UnsuccessfuleResult(Error);
+                return OperationResult.UnsuccessfulResult(Error);
             if (Password != ConfirmPassword)
-                return OperationResult.UnsuccessfuleResult("Password mismatch!");
+                return OperationResult.UnsuccessfulResult("Password mismatch!");
             return OperationResult.SuccessResult;
         }
         public bool CheckOldPassword(string oldPassword) {

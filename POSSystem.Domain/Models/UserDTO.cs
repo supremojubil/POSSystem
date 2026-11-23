@@ -22,10 +22,10 @@ namespace POSSystem.Domain.Models {
         public string CreatedBy { get; set; } = BaseConstants.USERNAME ?? "";
         public override OperationResult Validate() {
             if (!string.IsNullOrWhiteSpace(Error)) {
-                return OperationResult.UnsuccessfuleResult(Error);
+                return OperationResult.UnsuccessfulResult(Error);
             }
             if (Password != RetypePassword) {
-                return OperationResult.UnsuccessfuleResult("Password mismatch!");
+                return OperationResult.UnsuccessfulResult("Password mismatch!");
             }
             return OperationResult.SuccessResult;
         }

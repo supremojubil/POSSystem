@@ -76,7 +76,18 @@ namespace POSSystem.Domain.Repositories {
         }
 
         public async Task<GetProductDTO> UpdateTheDatabase(ProductDTO entity) {
-            throw new NotImplementedException();
+            var httpClient = CreateConfiguredHttpClient();
+            var json = JsonConvert.SerializeObject(entity);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            HttpResponseMessage response = await httpClient.PutAsync($"{_apiEndPoint}/{entity.ProductCode}", content);
+            var returnContent = await response.Content.ReadAsStringAsync();
+            if (response.IsSuccessStatusCode) {
+                return JsonConvert.DeserializeObject<GetProductDTO>(returnContent);
+            }
+            else {
+                string errorMessage = ResponseExtractor.ExtractErrorMessage(returnContent);
+                throw new ArgumentException(errorMessage);
+            }
         }
     }
 }

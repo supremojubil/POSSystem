@@ -12,7 +12,7 @@ namespace POSSystem.Domain.Models {
         public string UnitOfMeasure { get; set; }
         public override OperationResult Validate() {
             if (!string.IsNullOrEmpty(Error)) {
-                return OperationResult.UnsuccessfuleResult(Error);
+                return OperationResult.UnsuccessfulResult(Error);
             }
             return OperationResult.SuccessResult;
         }

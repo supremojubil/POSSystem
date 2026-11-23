@@ -39,7 +39,7 @@ namespace POSSystem.Domain.Models {
 
         public override OperationResult Validate() {
             if (Error != null) {
-                return OperationResult.UnsuccessfuleResult("Please enter username and password");
+                return OperationResult.UnsuccessfulResult("Please enter username and password");
             }
             return OperationResult.SuccessResult;
         }
